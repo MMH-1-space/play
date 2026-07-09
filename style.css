@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6f0, #fff0f5);
+    overflow: hidden;
+}
+
+.app {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.bg-heart {
+    position: fixed;
+    font-size: 45px;
+    opacity: 0.25;
+    animation: floatHeart 6s ease-in-out infinite;
+}
+
+.heart1 { top: 8%; left: 10%; animation-delay: 0s; }
+.heart2 { top: 18%; right: 12%; animation-delay: 1s; }
+.heart3 { bottom: 20%; left: 8%; animation-delay: 2s; }
+.heart4 { bottom: 12%; right: 15%; animation-delay: 3s; }
+.heart5 { top: 45%; left: 50%; animation-delay: 4s; }
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-25px) scale(1.15);
+    }
+}
+
+.top-text {
+    position: fixed;
+    top: 28px;
+    text-align: center;
+    color: #d6336c;
+}
+
+.top-text span {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.top-text p {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #8a4f63;
+}
+
+.card {
+    width: 100%;
+    max-width: 390px;
+    min-height: 520px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 35px;
+    padding: 38px 25px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(255, 80, 130, 0.35);
+    position: relative;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: #ffd1dc;
+    border-radius: 50%;
+    top: -70px;
+    right: -70px;
+    opacity: 0.6;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    background: #ffe6f0;
+    border-radius: 50%;
+    bottom: -50px;
+    left: -50px;
+    opacity: 0.8;
+}
+
+.character {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 20px;
+}
+
+.face {
+    font-size: 70px;
+    animation: bounce 1.6s ease-in-out infinite;
+}
+
+.small-heart {
+    position: absolute;
+    top: 0;
+    right: 35%;
+    font-size: 24px;
+    animation: pop 1.2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes pop {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 1;
+    }
+}
+
+h1 {
+    position: relative;
+    z-index: 2;
+    color: #d6336c;
+    font-size: 33px;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.sub-message {
+    position: relative;
+    z-index: 2;
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.btn-area {
+    position: relative;
+    z-index: 3;
+
+    height: 130px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 35px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.yes-btn {
+    background: linear-gradient(135deg, #ff5c8a, #ff2f73);
+    color: white;
+    margin-right: 15px;
+}
+
+.no-btn {
+    background: linear-gradient(135deg, #6c757d, #495057);
+    color: white;
+
+    position: relative;
+
+    left: 0;
+    top: 0;
+
+    transition: .25s;
+}
+
+.yes-btn:hover {
+    transform: scale(1.08);
+}
+
+.progress-area {
+    position: relative;
+    z-index: 2;
+    margin-top: 22px;
+}
+
+.progress-text {
+    color: #d6336c;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #ffe0ea;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff5c8a, #ff2f73);
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.hint {
+    position: fixed;
+    bottom: 25px;
+    color: #9c4662;
+    font-size: 14px;
+    z-index: 4;
+}
+
+#effectArea {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.falling-heart {
+    position: fixed;
+    top: -30px;
+    font-size: 25px;
+    animation: fallDown 4s linear forwards;
+}
+
+@keyframes fallDown {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: fixed;
+    font-size: 22px;
+    animation: sparkleAnim 1.2s ease-out forwards;
+}
+
+@keyframes sparkleAnim {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.8) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.success-card {
+    background: linear-gradient(135deg, #ff85a2, #ffc2d1);
+    color: white;
+}
+
+.success-card h1,
+.success-card p {
+    color: white;
+}
+
+.success-title {
+    font-size: 38px;
+    animation: successPop 0.8s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.final-message {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+    .app {
+        padding: 15px;
+    }
+
+    .top-text {
+        top: 18px;
+    }
+
+    .card {
+        max-width: 340px;
+        min-height: 500px;
+        padding: 35px 20px;
+        border-radius: 30px;
+    }
+
+    .face {
+        font-size: 62px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .sub-message {
+        font-size: 15px;
+    }
+
+    .btn {
+        padding: 13px 22px;
+        font-size: 16px;
+    }
+
+    .hint {
+        bottom: 18px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        max-width: 315px;
+        padding: 32px 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .btn {
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+}
+.yes-glow {
+    animation: yesPulse 1s ease-in-out infinite;
+    box-shadow:
+        0 0 15px rgba(255, 92, 138, 0.8),
+        0 0 35px rgba(255, 47, 115, 0.7),
+        0 0 60px rgba(255, 47, 115, 0.45);
+}
+
+.pop {
+    animation: popButton 0.3s ease;
+}
+
+@keyframes popButton {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
