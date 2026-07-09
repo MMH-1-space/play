@@ -80,6 +80,11 @@ function escapeNo(){
     progressText.innerHTML = "Love Power " + percent + "%";
 
     message.innerHTML = texts[Math.min(noCount - 1, texts.length - 1)];
+    message.style.animation = "none";
+
+void message.offsetWidth;
+
+message.style.animation = "messagePop .35s";
 }
 
 
